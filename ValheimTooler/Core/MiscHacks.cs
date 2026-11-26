@@ -332,12 +332,8 @@ namespace ValheimTooler.Core
                 }
             }
 
-            UserInfo fakePlayerSender = new UserInfo
-            {
-                Name = username,
-                Gamertag = (string)ReflectionExtensions.CallStaticMethod<UserInfo>("GetLocalPlayerGamertag"),
-                NetworkUserId = PrivilegeManager.GetNetworkUserId()
-            };
+            UserInfo fakePlayerSender = UserInfo.GetLocalUser();
+            fakePlayerSender.Name = username;
 
             if (playerSender)
             {
@@ -350,8 +346,7 @@ namespace ValheimTooler.Core
                             playerSender.GetHeadPoint(),
                             2,
                             fakePlayerSender,
-                            message,
-                            PrivilegeManager.GetNetworkUserId()
+                            message
                         });
                     }
                     return;
@@ -364,8 +359,7 @@ namespace ValheimTooler.Core
                     {
                         (int)type,
                         fakePlayerSender,
-                        message,
-                        PrivilegeManager.GetNetworkUserId()
+                        message
                     });
                 }
             }
