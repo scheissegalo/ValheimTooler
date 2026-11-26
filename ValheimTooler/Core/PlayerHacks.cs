@@ -19,6 +19,8 @@ namespace ValheimTooler.Core
         private static bool s_isNoStaminaOthers = false;
         private static int s_teleportSourceIdx = -1;
         private static int s_teleportTargetIdx = -1;
+        private static string s_teleportTargetSearchTerms = "";
+        private static string s_teleportTargetPreviousSearchTerms = "";
         private static string s_teleportCoordinates = "0,0,0";
         private static int s_healTargetIdx = -1;
         private static string s_guardianPowerIdx = "";
@@ -34,6 +36,7 @@ namespace ValheimTooler.Core
         private static readonly float s_updateTimerInterval = 1.5f;
 
         private static List<TPTarget> s_tpTargets = null;
+        private static List<TPTarget> s_tpTargetsFiltered = null;
         private static List<Player> s_players = null;
 
         private static readonly List<Skills.SkillType> s_skills = new List<Skills.SkillType>();
@@ -63,6 +66,7 @@ namespace ValheimTooler.Core
                 { Localization.instance.Localize("$se_moder_name"), "GP_Moder" },
                 { Localization.instance.Localize("$se_yagluth_name"), "GP_Yagluth" },
                 { Localization.instance.Localize("$se_queen_name"), "GP_Queen" },
+                { Localization.instance.Localize("$se_fader_name"), "GP_Fader" },
             };
         }
 
@@ -86,6 +90,7 @@ namespace ValheimTooler.Core
                 if (ZNet.instance == null || Minimap.instance == null)
                 {
                     s_tpTargets = null;
+                    s_tpTargetsFiltered = null;
                     s_teleportSourceIdx = -1;
                     s_teleportTargetIdx = -1;
                 }
@@ -117,11 +122,57 @@ namespace ValheimTooler.Core
                     }
 
                     s_tpTargets = targets;
+                    s_tpTargetsFiltered = targets;
+                    s_teleportTargetPreviousSearchTerms = "";
+                    SearchTeleportTarget();
                 }
 
                 s_players = Player.GetAllPlayers();
 
                 s_updateTimer = Time.time + s_updateTimerInterval;
+            }
+
+            if (ConfigManager.s_godModeShortCut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleGodMode(true);
+            }
+            if (ConfigManager.s_unlimitedStaminaShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleUnlimitedStamina(true);
+            }
+            if (ConfigManager.s_flyModeShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleFlyMode(true);
+            }
+            if (ConfigManager.s_ghostModeShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleGhostMode(true);
+            }
+            if (ConfigManager.s_noPlacementCostShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleNoPlacementCost(true);
+            }
+            if (ConfigManager.s_inventoryInfiniteWeightShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleInventoryInfiniteWeight(true);
+            }
+            if (ConfigManager.s_instantCraftShortcut.Value.IsDown())
+            {
+                ActionCurrentPlayerToggleInstantCraft(true);
+            }
+            if (ConfigManager.s_guardianPowerAllShortcut.Value.IsDown())
+            {
+                if (s_guardianPowers.ContainsKey(s_guardianPowerIdx))
+                {
+                    AllPlayersActiveGuardianPower(s_guardianPowers[s_guardianPowerIdx]);
+                }
+            }
+            if (ConfigManager.s_healAllShortcut.Value.IsDown())
+            {
+                foreach (Player player in s_players)
+                {
+                    player.VTHeal();
+                }
             }
         }
 
@@ -135,33 +186,33 @@ namespace ValheimTooler.Core
                     {
                         GUILayout.Space(EntryPoint.s_boxSpacing);
 
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_god_mode : " + (Player.m_localPlayer.VTInGodMode() ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_god_mode", Player.m_localPlayer.VTInGodMode(), ConfigManager.s_godModeShortCut.Value)))
                         {
-                            Player.m_localPlayer.VTSetGodMode(!Player.m_localPlayer.VTInGodMode());
+                            ActionCurrentPlayerToggleGodMode();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_inf_stamina_me : " + (s_isInfiniteStaminaMe ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_inf_stamina_me", s_isInfiniteStaminaMe, ConfigManager.s_unlimitedStaminaShortcut.Value)))
                         {
-                            s_isInfiniteStaminaMe = !s_isInfiniteStaminaMe;
+                            ActionCurrentPlayerToggleUnlimitedStamina();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_inf_stamina_others : " + (s_isInfiniteStaminaOthers ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_inf_stamina_others", s_isInfiniteStaminaOthers)))
                         {
                             s_isInfiniteStaminaOthers = !s_isInfiniteStaminaOthers;
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_no_stamina : " + (s_isNoStaminaOthers ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_no_stamina", s_isNoStaminaOthers)))
                         {
                             s_isNoStaminaOthers = !s_isNoStaminaOthers;
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_fly_mode : " + (Player.m_localPlayer.VTInFlyMode() ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_fly_mode", Player.m_localPlayer.VTInFlyMode(), ConfigManager.s_flyModeShortcut.Value)))
                         {
-                            Player.m_localPlayer.VTSetFlyMode(!Player.m_localPlayer.VTInFlyMode());
+                            ActionCurrentPlayerToggleFlyMode();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_ghost_mode : " + (Player.m_localPlayer.VTInGhostMode() ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_ghost_mode", Player.m_localPlayer.VTInGhostMode(), ConfigManager.s_ghostModeShortcut.Value)))
                         {
-                            Player.m_localPlayer.VTSetGhostMode(!Player.m_localPlayer.VTInGhostMode());
+                            ActionCurrentPlayerToggleGhostMode();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_nop_lacement_cost : " + (Player.m_localPlayer.VTIsNoPlacementCost() ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_no_placement_cost", Player.m_localPlayer.VTIsNoPlacementCost(), ConfigManager.s_noPlacementCostShortcut.Value)))
                         {
-                            Player.m_localPlayer.VTSetNoPlacementCost(!Player.m_localPlayer.VTIsNoPlacementCost());
+                            ActionCurrentPlayerToggleNoPlacementCost();
                         }
                         if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_explore_minimap")))
                         {
@@ -175,14 +226,52 @@ namespace ValheimTooler.Core
                         {
                             Player.m_localPlayer.VTTameNearbyCreatures();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_infinite_weight : " + (s_inventoryNoWeightLimit ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_infinite_weight", s_inventoryNoWeightLimit, ConfigManager.s_inventoryInfiniteWeightShortcut.Value)))
                         {
-                            s_inventoryNoWeightLimit = !s_inventoryNoWeightLimit;
+                            ActionCurrentPlayerToggleInventoryInfiniteWeight();
                         }
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_instant_craft : " + (s_instantCraft ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_instant_craft", s_instantCraft, ConfigManager.s_instantCraftShortcut.Value)))
                         {
-                            s_instantCraft = !s_instantCraft;
+                            ActionCurrentPlayerToggleInstantCraft();
                         }
+                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_remove_tombstone")))
+                        {
+                            if (Player.m_localPlayer != null)
+                            {
+                                var tombstones = UnityEngine.Object.FindObjectsOfType<TombStone>();
+                                foreach (var tombstone in tombstones)
+                                {
+                                    if ((long)tombstone.CallMethod("GetOwner") == Player.m_localPlayer.GetPlayerID())
+                                    {
+                                        var nview = tombstone.GetFieldValue<ZNetView>("m_nview");
+                                        if (nview != null && nview.IsValid())
+                                        {
+                                            nview.Destroy();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        // Deactivated because of mod conflict. See https://github.com/Astropilot/ValheimTooler/issues/45
+                        //GUILayout.BeginHorizontal();
+                        //{
+                        //    var maxInteract = Player.m_localPlayer != null ? Player.m_localPlayer.m_maxInteractDistance : 5f;
+                        //    GUILayout.Label(VTLocalization.instance.Localize("$vt_player_farinteract_label (") + maxInteract.ToString("F1") + ")", GUILayout.ExpandWidth(false));
+                        //    maxInteract = GUILayout.HorizontalSlider(maxInteract, 1f, 50f, GUILayout.ExpandWidth(true));
+                        //    if (Player.m_localPlayer != null)
+                        //    {
+                        //        Player.m_localPlayer.m_maxInteractDistance = maxInteract;
+                        //        Player.m_localPlayer.m_maxPlaceDistance = maxInteract;
+                        //    }
+                        //}
+                        //GUILayout.EndHorizontal();
+                        //if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_farinteract_reset")))
+                        //{
+                        //    if (Player.m_localPlayer != null)
+                        //    {
+                        //        Player.m_localPlayer.m_maxInteractDistance = 5f;
+                        //    }
+                        //}
                     }
                     GUILayout.EndVertical();
 
@@ -228,7 +317,7 @@ namespace ValheimTooler.Core
                     {
                         GUILayout.Space(EntryPoint.s_boxSpacing);
 
-                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_player_teleport_restricted : " + (s_bypassRestrictedTeleportable ? VTLocalization.s_cheatOn : VTLocalization.s_cheatOff))))
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_player_teleport_restricted", s_bypassRestrictedTeleportable)))
                         {
                             s_bypassRestrictedTeleportable = !s_bypassRestrictedTeleportable;
                         }
@@ -245,7 +334,8 @@ namespace ValheimTooler.Core
                         {
                             GUILayout.Label(VTLocalization.instance.Localize("$vt_player_teleport_target :"), GUILayout.ExpandWidth(false));
 
-                            s_teleportTargetIdx = RGUI.SelectionPopup(s_teleportTargetIdx, s_tpTargets?.Select(t => t.ToString()).ToArray());
+                            s_teleportTargetIdx = RGUI.SearchableSelectionPopup(s_teleportTargetIdx, s_tpTargetsFiltered?.Select(t => t.ToString()).ToArray(), ref s_teleportTargetSearchTerms);
+                            SearchTeleportTarget();
                         }
                         GUILayout.EndHorizontal();
 
@@ -253,10 +343,10 @@ namespace ValheimTooler.Core
                         {
                             if (s_players != null && s_teleportSourceIdx < s_players.Count && s_teleportSourceIdx >= 0)
                             {
-                                if (s_tpTargets != null && s_teleportTargetIdx < s_tpTargets.Count && s_teleportTargetIdx >= 0)
+                                if (s_tpTargetsFiltered != null && s_teleportTargetIdx < s_tpTargetsFiltered.Count && s_teleportTargetIdx >= 0)
                                 {
                                     var source = s_players[s_teleportSourceIdx];
-                                    var targetPosition = s_tpTargets[s_teleportTargetIdx].Position;
+                                    var targetPosition = s_tpTargetsFiltered[s_teleportTargetIdx].Position;
 
                                     if (targetPosition != null && targetPosition is Vector3 targetPositionValue)
                                     {
@@ -369,6 +459,94 @@ namespace ValheimTooler.Core
                 GUILayout.EndVertical();
             }
             GUILayout.EndHorizontal();
+        }
+
+        private static void ActionCurrentPlayerToggleGodMode(bool sendNotification = false)
+        {
+            Player.m_localPlayer.VTSetGodMode(!Player.m_localPlayer.VTInGodMode());
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_god_mode", Player.m_localPlayer.VTInGodMode()));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleUnlimitedStamina(bool sendNotification = false)
+        {
+            s_isInfiniteStaminaMe = !s_isInfiniteStaminaMe;
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_inf_stamina_me", s_isInfiniteStaminaMe));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleFlyMode(bool sendNotification = false)
+        {
+            Player.m_localPlayer.VTSetFlyMode(!Player.m_localPlayer.VTInFlyMode());
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_fly_mode", Player.m_localPlayer.VTInFlyMode()));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleGhostMode(bool sendNotification = false)
+        {
+            Player.m_localPlayer.VTSetGhostMode(!Player.m_localPlayer.VTInGhostMode());
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_ghost_mode", Player.m_localPlayer.VTInGhostMode()));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleNoPlacementCost(bool sendNotification = false)
+        {
+            Player.m_localPlayer.VTSetNoPlacementCost(!Player.m_localPlayer.VTIsNoPlacementCost());
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_no_placement_cost", Player.m_localPlayer.VTIsNoPlacementCost()));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleInventoryInfiniteWeight(bool sendNotification = false)
+        {
+            s_inventoryNoWeightLimit = !s_inventoryNoWeightLimit;
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_infinite_weight", s_inventoryNoWeightLimit));
+            }
+        }
+
+        private static void ActionCurrentPlayerToggleInstantCraft(bool sendNotification = false)
+        {
+            s_instantCraft = !s_instantCraft;
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_player_instant_craft", s_instantCraft));
+            }
+        }
+
+        private static void SearchTeleportTarget()
+        {
+            if (s_teleportTargetPreviousSearchTerms.Equals(s_teleportTargetSearchTerms))
+            {
+                return;
+            }
+            if (s_teleportTargetSearchTerms.Length == 0)
+            {
+                s_tpTargetsFiltered = s_tpTargets;
+            }
+            else
+            {
+                string searchLower = s_teleportTargetSearchTerms.ToLower();
+                s_tpTargetsFiltered = s_tpTargets.Where(i => i.ToString().ToLower().Contains(searchLower)).ToList();
+            }
+            s_teleportTargetPreviousSearchTerms = s_teleportTargetSearchTerms;
         }
 
         private static void AllOtherPlayersMaxStamina()

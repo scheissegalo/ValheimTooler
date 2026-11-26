@@ -23,8 +23,7 @@ namespace ValheimTooler.Core
 
         public static void Start()
         {
-            var _config = ConfigManager.instance;
-            s_itemGiverRect = new Rect(_config.s_itemGiverInitialPosition.x, _config.s_itemGiverInitialPosition.y, 400, 400);
+            s_itemGiverRect = new Rect(ConfigManager.s_itemGiverWindowPosition.Value.x, ConfigManager.s_itemGiverWindowPosition.Value.y, 400, 400);
 
             if (ObjectDB.instance == null)
             {
@@ -53,7 +52,6 @@ namespace ValheimTooler.Core
                         ZLog.Log($"[ValheimTooler - ItemGiver] Failed to load item {component.m_itemData.m_shared.m_name} with variant {variant}. This item will be ignored.");
                         continue;
                     }
-                    
                 }
             }
         }
@@ -67,13 +65,17 @@ namespace ValheimTooler.Core
         {
             s_itemGiverRect = GUILayout.Window(1002, s_itemGiverRect, ItemGiverWindow, VTLocalization.instance.Localize("$vt_item_giver_title"));
 
-            ConfigManager.instance.s_itemGiverInitialPosition = s_itemGiverRect.position;
+            ConfigManager.s_itemGiverWindowPosition.Value = s_itemGiverRect.position;
         }
 
         public static void ItemGiverWindow(int windowID)
         {
             if (ObjectDB.instance == null || ObjectDB.instance.m_items.Count == 0)
                 return;
+
+            GUIStyle labelStyle = new GUIStyle(GUI.skin.label);
+
+            labelStyle.normal.textColor = Color.white;
 
             GUILayout.Space(EntryPoint.s_boxSpacing);
             s_searchTerms = GUILayout.TextField(s_searchTerms);
@@ -88,14 +90,14 @@ namespace ValheimTooler.Core
 
             GUILayout.BeginHorizontal();
             {
-                GUILayout.Label(VTLocalization.instance.Localize("$vt_item_giver_quantity :"), GUILayout.ExpandWidth(false));
+                GUILayout.Label(VTLocalization.instance.Localize("$vt_item_giver_quantity :"), labelStyle, GUILayout.ExpandWidth(false));
                 s_quantityItem = GUILayout.TextField(s_quantityItem, GUILayout.ExpandWidth(true));
             }
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
             {
-                GUILayout.Label(VTLocalization.instance.Localize("$vt_item_giver_quality :"), GUILayout.ExpandWidth(false));
+                GUILayout.Label(VTLocalization.instance.Localize("$vt_item_giver_quality :"), labelStyle, GUILayout.ExpandWidth(false));
                 s_qualityItem = GUILayout.TextField(s_qualityItem, GUILayout.ExpandWidth(true));
             }
             GUILayout.EndHorizontal();

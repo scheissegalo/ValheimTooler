@@ -46,6 +46,10 @@ namespace ValheimTooler.Core
                 {
                     foreach (GameObject prefab in ZNetScene.instance.m_prefabs)
                     {
+                        if (prefab.name.Contains("_"))
+                        {
+                            continue;
+                        }
                         s_entityPrefabs.Add(prefab.name);
                     }
 
@@ -54,6 +58,11 @@ namespace ValheimTooler.Core
                 }
 
                 s_updateTimer = Time.time + s_updateTimerInterval;
+            }
+
+            if (ConfigManager.s_removeAllDropShortcut.Value.IsDown())
+            {
+                RemoveAllDrops();
             }
         }
 
@@ -101,7 +110,7 @@ namespace ValheimTooler.Core
             GUILayout.BeginVertical(VTLocalization.instance.Localize("$vt_entities_drops_title"), GUI.skin.box, GUILayout.ExpandWidth(false));
             {
                 GUILayout.Space(EntryPoint.s_boxSpacing);
-                if (GUILayout.Button(VTLocalization.instance.Localize("$vt_entities_drops_button")))
+                if (GUILayout.Button(UI.Utils.LabelWithShortcut("$vt_entities_drops_button", ConfigManager.s_removeAllDropShortcut.Value)))
                 {
                     RemoveAllDrops();
                 }
@@ -181,12 +190,11 @@ namespace ValheimTooler.Core
                 if (!component || component.IsOutOfWater())
                 {
                     ZNetView component2 = itemDrop.GetComponent<ZNetView>();
-                    if (component2 && component2.IsValid() && component2.IsOwner())
+                    if (component2 && component2.IsValid())
                     {
                         component2.Destroy();
                     }
                 }
-                
             }
         }
     }

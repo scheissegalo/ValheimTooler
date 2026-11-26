@@ -38,7 +38,7 @@ namespace ValheimTooler.Core.Extensions
             {
                 player.SetFieldValue<bool>("m_debugFly", isFlyMode);
                 ZNetView m_nview = player.GetFieldValue<ZNetView>("m_nview");
-                m_nview.GetZDO().Set("DebugFly", isFlyMode);
+                m_nview.GetZDO().Set(ZDOVars.s_debugFly, isFlyMode);
             }
         }
 
@@ -85,7 +85,7 @@ namespace ValheimTooler.Core.Extensions
             }
 
             player.UseStamina(- player.GetMaxStamina());
-            player.GetFieldValue<ZNetView>("m_nview").GetZDO().Set("stamina", player.GetMaxStamina());
+            player.GetFieldValue<ZNetView>("m_nview").GetZDO().Set(ZDOVars.s_stamina, player.GetMaxStamina());
         }
 
         public static void VTSetNoStamina(this Player player)
@@ -96,7 +96,7 @@ namespace ValheimTooler.Core.Extensions
             }
 
             player.UseStamina(99999f);
-            player.GetFieldValue<ZNetView>("m_nview").GetZDO().Set("stamina", 0);
+            player.GetFieldValue<ZNetView>("m_nview").GetZDO().Set(ZDOVars.s_stamina, 0);
         }
 
         public static void VTTeleportTo(this Player player, ZNet.PlayerInfo target)
@@ -124,7 +124,7 @@ namespace ValheimTooler.Core.Extensions
         {
             if (player != null)
             {
-                player.GetSEMan().AddStatusEffect(guardianPower, true);
+                player.GetSEMan().AddStatusEffect(guardianPower.GetStableHashCode(), true);
             }
         }
 
@@ -138,8 +138,7 @@ namespace ValheimTooler.Core.Extensions
                 {
                     Skills.Skill skill = (Skills.Skill)player.GetSkills().CallMethod("GetSkill", skillType);
 
-                    skill.m_level = level;
-                    skill.m_level = Mathf.Clamp(skill.m_level, 0f, 100f);
+                    skill.m_level = Mathf.Clamp(level, 0f, 100f);
                 }
             }
         }
@@ -163,27 +162,11 @@ namespace ValheimTooler.Core.Extensions
             }
         }
 
-        public static bool VTIsInventoryInfiniteWeight(this Player player)
+        public static void VTSendMessage(this Player player, string message)
         {
             if (player != null)
             {
-                return player.m_maxCarryWeight != 300;
-            }
-            return false;
-        }
-
-        public static void VTInventoryInfiniteWeight(this Player player, bool isInventoryInfiniteWeight)
-        {
-            if (player != null)
-            {
-                if (isInventoryInfiniteWeight)
-                {
-                    player.m_maxCarryWeight = 999999999;
-                }
-                else
-                {
-                    player.m_maxCarryWeight = 300;
-                }
+                player.Message(MessageHud.MessageType.Center, message);
             }
         }
     }
