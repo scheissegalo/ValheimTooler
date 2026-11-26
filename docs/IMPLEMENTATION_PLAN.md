@@ -8,6 +8,33 @@ This document tracks the work on this fork of
 merging upstream, setting up a repeatable Linux build, and porting features
 found in `ValheimAdminTool.dll`.
 
+## Progress
+
+- [x] **Phase 0.1** Upstream merged and pushed (`v1.11.1`, commit `00c6433`).
+- [x] **Phase 0.2** Compatibility fixes for the current Unity 6 game applied.
+- [x] **Phase 0.3** Linux build script (`scripts/build.sh`) added and validated,
+      including `--install`.
+- [x] **Phase 0.4** `docs/AdminTool-comparison.md` written.
+- [ ] **Phase 1** Local cheats and utilities.
+- [ ] **Phase 2** Movement, camera, fun and UI.
+- [ ] **Phase 3** Host/server-scale features.
+
+### Building
+
+```bash
+# Build both DLLs into dist/
+./scripts/build.sh
+
+# Build and install into BepInEx/plugins (backs up the old DLLs)
+./scripts/build.sh --install
+
+# Clean build output
+./scripts/build.sh --clean-only
+```
+
+The script auto-detects the Valheim install. Override it with
+`--valheim-dir PATH` or `VALHEIM_DIR`. The WPF launcher is not built on Linux.
+
 ---
 
 ## Current state
