@@ -51,6 +51,8 @@ namespace ValheimTooler.Core
             Add("$vt_fun_bouncy", ConfigManager.s_bouncyModeShortcut);
             Add("$vt_fun_super_knockback", ConfigManager.s_superKnockbackShortcut);
             Add("$vt_fun_party_hits", ConfigManager.s_partyHitsShortcut);
+            Add("$vt_world_ward_override", ConfigManager.s_wardOverrideShortcut);
+            Add("$vt_world_reveal_poi", ConfigManager.s_revealPoiShortcut);
         }
 
         private static void Add(string labelKey, ConfigEntry<KeyboardShortcut> entry)

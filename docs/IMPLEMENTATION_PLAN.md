@@ -29,6 +29,8 @@ found in `ValheimAdminTool.dll`.
   - Spawn entity as tamed.
   - Basic shortcut rebinding UI, saved cheats and an in-game log window.
 - [ ] **Phase 3** Host/server-scale features.
+  - [x] Client-side batch: ward override and POI reveal.
+  - [ ] Admin RPC layer and the features that depend on it.
 
 **Load verification:** a headless launch of the installed game on 2026-11-26
 reported `[ValheimTooler] Initialized (v1.11.0.0)` with no patch failures and
@@ -189,15 +191,30 @@ ValheimTooler is currently a client-side injector, while `ValheimAdminTool`
 implements its own network/RPC layer. Phase 3 therefore starts by adding a
 small admin RPC protocol to `ValheimToolerMod`.
 
-- Reset dungeons / resources / regenerate nature
-- Virtual workbenches
-- POI reveal/prediction system
-- Terrain snapshots, ownership and server-synced reset
-- Invisibility module
-- Ward override
-- Server access policy / permission gating
+- [x] **Client-side batch**
+  - Ward override (`PrivateArea.HaveLocalAccess`).
+  - POI reveal/hide for bosses and traders, using transient minimap pins.
+- [ ] Admin RPC protocol in `ValheimToolerMod`.
+  - This is the prerequisite for the features below.
+- [ ] Reset dungeons / resources / regenerate nature.
+- [ ] Virtual workbenches.
+- [ ] POI prediction for ungenerated locations.
+- [ ] Terrain snapshots, ownership and server-synced reset.
+- [ ] Invisibility module (the AdminTool uses a separate optional DLL that is
+      not part of this repository).
+- [ ] Server access policy / permission gating.
 
-Each feature is implemented incrementally with its own RPC and access check.
+### Phase 3 implementation notes
+
+- Ward override is a local client patch. In single-player/host mode it grants
+  access immediately; on a remote server the server may still reject actions.
+- POI reveal reads `ZoneSystem.GetLocationList()` and adds non-saved minimap
+  pins. It requires `LocationsGenerated` and a loaded world; hiding POI removes
+  only the pins this tool created.
+- The remaining Phase 3 features depend on the admin RPC layer (or, for
+  invisibility, on an external module), so they are intentionally not
+  approximated with unsafe client-only patches.
+
 
 ---
 

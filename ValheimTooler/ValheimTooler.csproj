@@ -160,6 +160,7 @@
     <Compile Include="Core\LogHacks.cs" />
     <Compile Include="Core\CheatPersistence.cs" />
     <Compile Include="Core\ShortcutHacks.cs" />
+    <Compile Include="Core\WorldHacks.cs" />
     <Compile Include="Core\WindowToolbar.cs" />
     <Compile Include="Models\Mono\PinnedObject.cs" />
     <Compile Include="Models\TPTarget.cs" />
@@ -180,6 +181,7 @@
     <Compile Include="Patches\CustomCarryWeight.cs" />
     <Compile Include="Patches\SizeDimensions.cs" />
     <Compile Include="Patches\UnlimitedEitr.cs" />
+    <Compile Include="Patches\WardOverride.cs" />
     <Compile Include="Patches\DisableInputWhenInterfaceIsShowed.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>

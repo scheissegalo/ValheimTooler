@@ -30,6 +30,7 @@ namespace ValheimTooler.Core
             FunHacks.s_carryWeight = Mathf.Clamp(ConfigManager.s_savedCarryWeight.Value, 1f, 99999f);
             FunHacks.s_carryWeightText = FunHacks.s_carryWeight.ToString("0.##");
             EntitiesItemsHacks.s_spawnTamed = ConfigManager.s_savedSpawnTamed.Value;
+            WorldHacks.s_wardOverride = ConfigManager.s_savedWardOverride.Value;
         }
 
         public static void Save()
@@ -56,6 +57,7 @@ namespace ValheimTooler.Core
             ConfigManager.s_savedCarryWeightEnabled.Value = FunHacks.s_carryWeightEnabled;
             ConfigManager.s_savedCarryWeight.Value = FunHacks.s_carryWeight;
             ConfigManager.s_savedSpawnTamed.Value = EntitiesItemsHacks.s_spawnTamed;
+            ConfigManager.s_savedWardOverride.Value = WorldHacks.s_wardOverride;
         }
     }
 }

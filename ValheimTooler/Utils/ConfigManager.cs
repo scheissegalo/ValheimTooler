@@ -52,6 +52,8 @@ namespace ValheimTooler.Utils
         public static ConfigEntry<KeyboardShortcut> s_bouncyModeShortcut;
         public static ConfigEntry<KeyboardShortcut> s_superKnockbackShortcut;
         public static ConfigEntry<KeyboardShortcut> s_partyHitsShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_wardOverrideShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_revealPoiShortcut;
 
         public static ConfigEntry<bool> s_savedUnlimitedEitr;
         public static ConfigEntry<bool> s_savedInfiniteJumps;
@@ -65,6 +67,7 @@ namespace ValheimTooler.Utils
         public static ConfigEntry<bool> s_savedSuperKnockback;
         public static ConfigEntry<bool> s_savedPartyHits;
         public static ConfigEntry<bool> s_savedSpawnTamed;
+        public static ConfigEntry<bool> s_savedWardOverride;
         public static ConfigEntry<bool> s_savedCarryWeightEnabled;
         public static ConfigEntry<int> s_savedSuperJumpPercent;
         public static ConfigEntry<int> s_savedSizePercent;
@@ -150,6 +153,8 @@ namespace ValheimTooler.Utils
             s_bouncyModeShortcut = s_settingsFile.Bind("Shortcuts", "BouncyMode", new KeyboardShortcut(), "The shortcut to toggle bouncy mode");
             s_superKnockbackShortcut = s_settingsFile.Bind("Shortcuts", "SuperKnockback", new KeyboardShortcut(), "The shortcut to toggle super knockback");
             s_partyHitsShortcut = s_settingsFile.Bind("Shortcuts", "PartyHits", new KeyboardShortcut(), "The shortcut to toggle party hits");
+            s_wardOverrideShortcut = s_settingsFile.Bind("Shortcuts", "WardOverride", new KeyboardShortcut(), "The shortcut to toggle ward access override");
+            s_revealPoiShortcut = s_settingsFile.Bind("Shortcuts", "RevealPoi", new KeyboardShortcut(), "The shortcut to reveal or hide POI markers");
 
             s_mainWindowPosition = s_internalFile.Bind("Internal", "MainWindowPosition", new Vector2(5, 5));
             s_itemGiverWindowPosition = s_internalFile.Bind("Internal", "ItemGiverPosition", new Vector2(Screen.width - 400, 5));
@@ -169,6 +174,7 @@ namespace ValheimTooler.Utils
             s_savedSuperKnockback = s_internalFile.Bind("Cheats", "SuperKnockback", false);
             s_savedPartyHits = s_internalFile.Bind("Cheats", "PartyHits", false);
             s_savedSpawnTamed = s_internalFile.Bind("Cheats", "SpawnTamed", false);
+            s_savedWardOverride = s_internalFile.Bind("Cheats", "WardOverride", false);
             s_savedCarryWeightEnabled = s_internalFile.Bind("Cheats", "CarryWeightEnabled", false);
             s_savedSuperJumpPercent = s_internalFile.Bind("Cheats", "SuperJumpPercent", 100);
             s_savedSizePercent = s_internalFile.Bind("Cheats", "SizePercent", 100);

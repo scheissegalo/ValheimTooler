@@ -44,6 +44,7 @@ namespace ValheimTooler
             SafeStart("FunHacks", FunHacks.Start);
             SafeStart("LogHacks", LogHacks.Start);
             SafeStart("ShortcutHacks", ShortcutHacks.Start);
+            SafeStart("WorldHacks", WorldHacks.Start);
             SafeStart("CheatPersistence", CheatPersistence.Load);
 
             _version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
@@ -82,6 +83,7 @@ namespace ValheimTooler
             TerrainShaper.Update();
             UtilitiesHacks.Update();
             FunHacks.Update();
+            WorldHacks.Update();
         }
 
         public void OnGUI()
@@ -137,6 +139,7 @@ namespace ValheimTooler
                     break;
                 case WindowToolbar.MISC:
                     MiscHacks.DisplayGUI();
+                    WorldHacks.DisplayGUI();
                     break;
                 case WindowToolbar.UTILITIES:
                     UtilitiesHacks.DisplayGUI();
