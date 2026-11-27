@@ -46,6 +46,34 @@ namespace ValheimTooler.Utils
         public static ConfigEntry<KeyboardShortcut> s_disableDurabilityLossShortcut;
         public static ConfigEntry<KeyboardShortcut> s_disableFoodDegradationShortcut;
         public static ConfigEntry<KeyboardShortcut> s_forgeAlwaysSucceedShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_noClipShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_freeCamShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_moonGravityShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_bouncyModeShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_superKnockbackShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_partyHitsShortcut;
+
+        public static ConfigEntry<bool> s_savedUnlimitedEitr;
+        public static ConfigEntry<bool> s_savedInfiniteJumps;
+        public static ConfigEntry<bool> s_savedNoStructuralDamage;
+        public static ConfigEntry<bool> s_savedDisableDurabilityLoss;
+        public static ConfigEntry<bool> s_savedDisableFoodDegradation;
+        public static ConfigEntry<bool> s_savedForgeAlwaysSucceed;
+        public static ConfigEntry<bool> s_savedNoClip;
+        public static ConfigEntry<bool> s_savedMoonGravity;
+        public static ConfigEntry<bool> s_savedBouncyMode;
+        public static ConfigEntry<bool> s_savedSuperKnockback;
+        public static ConfigEntry<bool> s_savedPartyHits;
+        public static ConfigEntry<bool> s_savedSpawnTamed;
+        public static ConfigEntry<bool> s_savedCarryWeightEnabled;
+        public static ConfigEntry<int> s_savedSuperJumpPercent;
+        public static ConfigEntry<int> s_savedSizePercent;
+        public static ConfigEntry<int> s_savedWalkSpeedPercent;
+        public static ConfigEntry<int> s_savedSwimSpeedPercent;
+        public static ConfigEntry<int> s_savedFlySpeedPercent;
+        public static ConfigEntry<int> s_savedPickupRadius;
+        public static ConfigEntry<int> s_savedInventoryRows;
+        public static ConfigEntry<float> s_savedCarryWeight;
 
         public static ConfigEntry<Vector2> s_mainWindowPosition;
         public static ConfigEntry<Vector2> s_itemGiverWindowPosition;
@@ -116,12 +144,40 @@ namespace ValheimTooler.Utils
             s_disableDurabilityLossShortcut = s_settingsFile.Bind("Shortcuts", "DisableDurabilityLoss", new KeyboardShortcut(), "The shortcut to toggle durability loss");
             s_disableFoodDegradationShortcut = s_settingsFile.Bind("Shortcuts", "DisableFoodDegradation", new KeyboardShortcut(), "The shortcut to toggle food degradation");
             s_forgeAlwaysSucceedShortcut = s_settingsFile.Bind("Shortcuts", "ForgeAlwaysSucceed", new KeyboardShortcut(), "The shortcut to toggle the forge always succeeding");
+            s_noClipShortcut = s_settingsFile.Bind("Shortcuts", "NoClip", new KeyboardShortcut(), "The shortcut to toggle no-clip mode");
+            s_freeCamShortcut = s_settingsFile.Bind("Shortcuts", "FreeCam", new KeyboardShortcut(), "The shortcut to toggle the free camera");
+            s_moonGravityShortcut = s_settingsFile.Bind("Shortcuts", "MoonGravity", new KeyboardShortcut(), "The shortcut to toggle moon gravity");
+            s_bouncyModeShortcut = s_settingsFile.Bind("Shortcuts", "BouncyMode", new KeyboardShortcut(), "The shortcut to toggle bouncy mode");
+            s_superKnockbackShortcut = s_settingsFile.Bind("Shortcuts", "SuperKnockback", new KeyboardShortcut(), "The shortcut to toggle super knockback");
+            s_partyHitsShortcut = s_settingsFile.Bind("Shortcuts", "PartyHits", new KeyboardShortcut(), "The shortcut to toggle party hits");
 
             s_mainWindowPosition = s_internalFile.Bind("Internal", "MainWindowPosition", new Vector2(5, 5));
             s_itemGiverWindowPosition = s_internalFile.Bind("Internal", "ItemGiverPosition", new Vector2(Screen.width - 400, 5));
             s_permanentPins = s_internalFile.Bind("Internal", "PermanentPins", false);
             s_espRadiusEnabled = s_internalFile.Bind("Internal", "RadiusEnabled", false);
             s_espRadius = s_internalFile.Bind("Internal", "RadiusValue", 5f);
+
+            s_savedUnlimitedEitr = s_internalFile.Bind("Cheats", "UnlimitedEitr", false);
+            s_savedInfiniteJumps = s_internalFile.Bind("Cheats", "InfiniteJumps", false);
+            s_savedNoStructuralDamage = s_internalFile.Bind("Cheats", "NoStructuralDamage", false);
+            s_savedDisableDurabilityLoss = s_internalFile.Bind("Cheats", "DisableDurabilityLoss", false);
+            s_savedDisableFoodDegradation = s_internalFile.Bind("Cheats", "DisableFoodDegradation", false);
+            s_savedForgeAlwaysSucceed = s_internalFile.Bind("Cheats", "ForgeAlwaysSucceed", false);
+            s_savedNoClip = s_internalFile.Bind("Cheats", "NoClip", false);
+            s_savedMoonGravity = s_internalFile.Bind("Cheats", "MoonGravity", false);
+            s_savedBouncyMode = s_internalFile.Bind("Cheats", "BouncyMode", false);
+            s_savedSuperKnockback = s_internalFile.Bind("Cheats", "SuperKnockback", false);
+            s_savedPartyHits = s_internalFile.Bind("Cheats", "PartyHits", false);
+            s_savedSpawnTamed = s_internalFile.Bind("Cheats", "SpawnTamed", false);
+            s_savedCarryWeightEnabled = s_internalFile.Bind("Cheats", "CarryWeightEnabled", false);
+            s_savedSuperJumpPercent = s_internalFile.Bind("Cheats", "SuperJumpPercent", 100);
+            s_savedSizePercent = s_internalFile.Bind("Cheats", "SizePercent", 100);
+            s_savedWalkSpeedPercent = s_internalFile.Bind("Cheats", "WalkSpeedPercent", 100);
+            s_savedSwimSpeedPercent = s_internalFile.Bind("Cheats", "SwimSpeedPercent", 100);
+            s_savedFlySpeedPercent = s_internalFile.Bind("Cheats", "FlySpeedPercent", 100);
+            s_savedPickupRadius = s_internalFile.Bind("Cheats", "PickupRadius", 0);
+            s_savedInventoryRows = s_internalFile.Bind("Cheats", "InventoryRows", 4);
+            s_savedCarryWeight = s_internalFile.Bind("Cheats", "CarryWeight", 300f);
 
             s_settingsFile.OrphanedEntries.Clear();
             s_internalFile.OrphanedEntries.Clear();

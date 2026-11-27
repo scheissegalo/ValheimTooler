@@ -21,8 +21,31 @@ found in `ValheimAdminTool.dll`.
   - Local time of day and weather (freeze or one period), local-only.
   - Walk/Run, Swim and Fly speed multipliers (10%–300%).
   - Dungeons ESP category.
-- [ ] **Phase 2** Movement, camera, fun and UI.
+- [x] **Phase 2** Movement, camera, fun and UI (new **Fun** tab).
+  - NoClip mode, FreeCam mode.
+  - Moon Gravity, Bouncy Mode, Super Knockback, Party Hits (confetti).
+  - Super Jump (25%–500%) and Giant/Tiny (25%–300%) sliders.
+  - Maximum carry weight, pickup radius and inventory rows.
+  - Spawn entity as tamed.
+  - Basic shortcut rebinding UI, saved cheats and an in-game log window.
 - [ ] **Phase 3** Host/server-scale features.
+
+### Phase 2 implementation notes
+
+- NoClip uses the game's debug fly and temporarily disables the local
+  player's colliders. Liquid/water detachment is not ported yet, so deep water
+  can still interfere.
+- Size scaling changes the local player's transform scale and patches
+  `Character.GetHeight`/`GetRadius`; it is skipped while attached, dead, in a
+  cutscene or teleporting.
+- Inventory resizing requires the inventory/crafting UI to be closed; the row
+  count is saved with the character by the game.
+- Party Hits uses a lightweight confetti particle burst rather than copying
+  the AdminTool effect verbatim.
+- Shortcut rebinding captures the next key press; `Esc` cancels. Saved cheats
+  live in `valheimtooler_internal.cfg` and are loaded at startup.
+- Creature biome filtering is deferred (the AdminTool ships a large curated
+  biome catalogue); the spawn-as-tamed toggle is implemented.
 
 ### Building
 

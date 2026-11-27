@@ -6,6 +6,7 @@ namespace ValheimTooler.Core
         ENTITIES_ITEMS = 1,
         TERRAIN_SHAPER = 2,
         MISC = 3,
-        UTILITIES = 4
+        UTILITIES = 4,
+        FUN = 5
     }
 }

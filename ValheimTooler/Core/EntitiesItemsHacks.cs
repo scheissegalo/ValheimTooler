@@ -15,6 +15,7 @@ namespace ValheimTooler.Core
         private static int s_entityPrefabIdx = 0;
         private static string s_entitySearchTerms = "";
         private static string s_previousSearchTerms = "";
+        public static bool s_spawnTamed = false;
 
         private static float s_updateTimer = 0f;
         private static readonly float s_updateTimerInterval = 1.5f;
@@ -94,6 +95,13 @@ namespace ValheimTooler.Core
                 }
                 GUILayout.EndHorizontal();
 
+                GUILayout.BeginHorizontal();
+                {
+                    s_spawnTamed = GUILayout.Toggle(s_spawnTamed, "");
+                    GUILayout.Label(VTLocalization.instance.Localize("$vt_entities_spawn_tamed"));
+                }
+                GUILayout.EndHorizontal();
+
                 if (GUILayout.Button(VTLocalization.instance.Localize("$vt_entities_spawn_button")))
                 {
                     if (int.TryParse(s_entityQuantityText, out int entityQuantity) && int.TryParse(s_entityLevels[s_entityLevelIdx], out int entityLevel))
@@ -156,6 +164,15 @@ namespace ValheimTooler.Core
                 if (component2 != null)
                 {
                     component2.SetLevel(level);
+
+                    if (s_spawnTamed)
+                    {
+                        Tameable tameable = component2.GetComponent<Tameable>();
+                        if (tameable != null)
+                        {
+                            tameable.CallMethod("Tame");
+                        }
+                    }
                 }
             }
         }

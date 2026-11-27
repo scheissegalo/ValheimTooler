@@ -22,7 +22,8 @@ namespace ValheimTooler
             "$vt_toolbar_entities",
             "$vt_toolbar_terrain_shaper",
             "$vt_toolbar_misc",
-            "$vt_toolbar_utilities"
+            "$vt_toolbar_utilities",
+            "$vt_toolbar_fun"
         };
 
         private string _version;
@@ -39,6 +40,10 @@ namespace ValheimTooler
             ESP.Start();
             TerrainShaper.Start();
             UtilitiesHacks.Start();
+            FunHacks.Start();
+            LogHacks.Start();
+            ShortcutHacks.Start();
+            CheatPersistence.Load();
 
             _version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
         }
@@ -62,11 +67,13 @@ namespace ValheimTooler
             ESP.Update();
             TerrainShaper.Update();
             UtilitiesHacks.Update();
+            FunHacks.Update();
         }
 
         public void OnGUI()
         {
             GUI.skin = InterfaceMaker.CustomSkin;
+            ShortcutHacks.HandleKeyEvent();
 
             if (s_showMainWindow)
             {
@@ -94,6 +101,7 @@ namespace ValheimTooler
             }
 
             ESP.DisplayGUI();
+            LogHacks.DrawWindow();
         }
 
         void ValheimToolerWindow(int windowID)
@@ -118,6 +126,9 @@ namespace ValheimTooler
                     break;
                 case WindowToolbar.UTILITIES:
                     UtilitiesHacks.DisplayGUI();
+                    break;
+                case WindowToolbar.FUN:
+                    FunHacks.DisplayGUI();
                     break;
             }
 

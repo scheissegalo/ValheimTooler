@@ -29,9 +29,9 @@ namespace ValheimTooler.Core
         private static bool s_localWeatherActive = false;
         private static float s_localWeatherUntil = 0f;
 
-        private static int s_walkSpeedPercent = 100;
-        private static int s_swimSpeedPercent = 100;
-        private static int s_flySpeedPercent = 100;
+        public static int s_walkSpeedPercent = 100;
+        public static int s_swimSpeedPercent = 100;
+        public static int s_flySpeedPercent = 100;
         private static Player s_speedBasePlayer = null;
         private static float s_baseSpeed = 0f;
         private static float s_baseWalkSpeed = 0f;
@@ -145,8 +145,31 @@ namespace ValheimTooler.Core
                         {
                             ShowWorldSeed();
                         }
+                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_util_open_log")))
+                        {
+                            LogHacks.s_showLog = !LogHacks.s_showLog;
+                        }
                     }
                     GUILayout.EndVertical();
+
+                    GUILayout.BeginVertical(VTLocalization.instance.Localize("$vt_util_cheats_title"), GUI.skin.box, GUILayout.ExpandWidth(false));
+                    {
+                        GUILayout.Space(EntryPoint.s_boxSpacing);
+
+                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_util_save_cheats")))
+                        {
+                            CheatPersistence.Save();
+                            NotifyMessage("$vt_util_cheats_saved");
+                        }
+                        if (GUILayout.Button(VTLocalization.instance.Localize("$vt_util_load_cheats")))
+                        {
+                            CheatPersistence.Load();
+                            NotifyMessage("$vt_util_cheats_loaded");
+                        }
+                    }
+                    GUILayout.EndVertical();
+
+                    ShortcutHacks.DisplayGUI();
                 }
                 GUILayout.EndVertical();
 
@@ -545,6 +568,14 @@ namespace ValheimTooler.Core
             if (Player.m_localPlayer != null)
             {
                 Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel(labelCode, enabled));
+            }
+        }
+
+        private static void NotifyMessage(string labelCode)
+        {
+            if (Player.m_localPlayer != null)
+            {
+                Player.m_localPlayer.VTSendMessage(VTLocalization.instance.Localize(labelCode));
             }
         }
     }
