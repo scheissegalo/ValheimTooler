@@ -21,6 +21,7 @@ namespace ValheimTooler.Core
         private static readonly Color s_pickablesColor = new Color(0.13f, 0.58f, 0.89f, 1); // Light blue
         private static readonly Color s_dropsColor = new Color(0.13f, 0.72f, 0.11f, 1); // Light green
         private static readonly Color s_depositsColor = Color.yellow;
+        private static readonly Color s_dungeonsColor = Color.cyan;
 
         private static readonly List<Character> s_characters = new List<Character>();
         private static readonly List<Pickable> s_pickables = new List<Pickable>();
@@ -28,6 +29,13 @@ namespace ValheimTooler.Core
         private static readonly List<ItemDrop> s_drops = new List<ItemDrop>();
         private static readonly List<Destructible> s_depositsDestructible = new List<Destructible>();
         private static readonly List<MineRock5> s_mineRock5s = new List<MineRock5>();
+        private static readonly List<DungeonTarget> s_dungeons = new List<DungeonTarget>();
+
+        private sealed class DungeonTarget
+        {
+            public LocationProxy Proxy;
+            public string Name;
+        }
 
         private static float s_updateTimer = 0f;
         private static readonly float s_updateTimerInterval = 1.5f;
@@ -37,6 +45,7 @@ namespace ValheimTooler.Core
         public static bool s_showDroppedESP = false;
         public static bool s_showDepositESP = false;
         public static bool s_showPickableESP = false;
+        public static bool s_showDungeonESP = false;
 
         static ESP()
         {
@@ -105,6 +114,7 @@ namespace ValheimTooler.Core
                 s_drops.Clear();
                 s_depositsDestructible.Clear();
                 s_mineRock5s.Clear();
+                s_dungeons.Clear();
 
                 Camera mainCamera = global::Utils.GetMainCamera();
 
@@ -225,6 +235,40 @@ namespace ValheimTooler.Core
                             if (distance > 2 && (!ConfigManager.s_espRadiusEnabled.Value || distance < ConfigManager.s_espRadius.Value))
                             {
                                 s_depositsDestructible.Add(destructible);
+                            }
+                        }
+                    }
+                }
+
+                if (ESP.s_showDungeonESP)
+                {
+                    var locationProxies = UnityEngine.Object.FindObjectsOfType<LocationProxy>();
+
+                    if (locationProxies != null && mainCamera != null)
+                    {
+                        foreach (LocationProxy locationProxy in locationProxies)
+                        {
+                            GameObject instance = locationProxy.GetFieldValue<GameObject>("m_instance");
+                            if (instance == null)
+                            {
+                                continue;
+                            }
+
+                            string prefabName = instance.name.ToLowerInvariant();
+                            if (!prefabName.Contains("crypt") && !prefabName.Contains("cave") && !prefabName.Contains("dungeon"))
+                            {
+                                continue;
+                            }
+
+                            var distance = Vector3.Distance(mainCamera.transform.position, locationProxy.transform.position);
+
+                            if (distance > 2 && (!ConfigManager.s_espRadiusEnabled.Value || distance < ConfigManager.s_espRadius.Value))
+                            {
+                                s_dungeons.Add(new DungeonTarget
+                                {
+                                    Proxy = locationProxy,
+                                    Name = GetDungeonDisplayName(instance.name)
+                                });
                             }
                         }
                     }
@@ -367,7 +411,52 @@ namespace ValheimTooler.Core
                         }
                     }
                 }
+
+                if (ESP.s_showDungeonESP)
+                {
+                    labelSkin.normal.textColor = s_dungeonsColor;
+
+                    foreach (DungeonTarget dungeon in s_dungeons)
+                    {
+                        if (dungeon == null || dungeon.Proxy == null)
+                        {
+                            continue;
+                        }
+                        Vector3 vector = main.WorldToScreenPointScaled(dungeon.Proxy.transform.position);
+
+                        if (vector.z > -1)
+                        {
+                            string espLabel = $"{dungeon.Name} [{(int)vector.z}]";
+
+                            GUI.Label(new Rect((int)vector.x - 5, Screen.height - vector.y - 5, 150, 40), espLabel, labelSkin);
+                        }
+                    }
+                }
             }
+        }
+
+        private static string GetDungeonDisplayName(string prefabName)
+        {
+            string name = prefabName.Replace("(Clone)", string.Empty);
+            string lower = name.ToLowerInvariant();
+
+            if (lower.Contains("sunken") || lower.Contains("crypt"))
+            {
+                return "Sunken Crypt";
+            }
+            if (lower.Contains("troll") && lower.Contains("cave"))
+            {
+                return "Troll Cave";
+            }
+            if (lower.Contains("cave"))
+            {
+                return "Cave";
+            }
+            if (lower.Contains("dungeon"))
+            {
+                return "Dungeon";
+            }
+            return name;
         }
 
         private static void Box(float x, float y, float width, float height, Texture2D text, float thickness = 1f)

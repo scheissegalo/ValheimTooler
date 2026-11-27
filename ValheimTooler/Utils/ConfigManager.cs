@@ -39,6 +39,13 @@ namespace ValheimTooler.Utils
         public static ConfigEntry<KeyboardShortcut> s_espDroppedItemsShortcut;
         public static ConfigEntry<KeyboardShortcut> s_espDepositsShortcut;
         public static ConfigEntry<KeyboardShortcut> s_espPickablesShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_espDungeonsShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_unlimitedEitrShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_infiniteJumpsShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_noStructuralDamageShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_disableDurabilityLossShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_disableFoodDegradationShortcut;
+        public static ConfigEntry<KeyboardShortcut> s_forgeAlwaysSucceedShortcut;
 
         public static ConfigEntry<Vector2> s_mainWindowPosition;
         public static ConfigEntry<Vector2> s_itemGiverWindowPosition;
@@ -102,6 +109,13 @@ namespace ValheimTooler.Utils
             s_espDroppedItemsShortcut = s_settingsFile.Bind("Shortcuts", "ESPDroppedItems", new KeyboardShortcut(), "The shortcut to show/hide the ESP for dropped items");
             s_espDepositsShortcut = s_settingsFile.Bind("Shortcuts", "ESPDeposits", new KeyboardShortcut(), "The shortcut to show/hide the ESP for deposits");
             s_espPickablesShortcut = s_settingsFile.Bind("Shortcuts", "ESPPickables", new KeyboardShortcut(), "The shortcut to show/hide the ESP for pickables");
+            s_espDungeonsShortcut = s_settingsFile.Bind("Shortcuts", "ESPDungeons", new KeyboardShortcut(), "The shortcut to show/hide the ESP for dungeons");
+            s_unlimitedEitrShortcut = s_settingsFile.Bind("Shortcuts", "UnlimitedEitr", new KeyboardShortcut(), "The shortcut to toggle unlimited eitr");
+            s_infiniteJumpsShortcut = s_settingsFile.Bind("Shortcuts", "InfiniteJumps", new KeyboardShortcut(), "The shortcut to toggle infinite jumps");
+            s_noStructuralDamageShortcut = s_settingsFile.Bind("Shortcuts", "NoStructuralDamage", new KeyboardShortcut(), "The shortcut to toggle no structural damage");
+            s_disableDurabilityLossShortcut = s_settingsFile.Bind("Shortcuts", "DisableDurabilityLoss", new KeyboardShortcut(), "The shortcut to toggle durability loss");
+            s_disableFoodDegradationShortcut = s_settingsFile.Bind("Shortcuts", "DisableFoodDegradation", new KeyboardShortcut(), "The shortcut to toggle food degradation");
+            s_forgeAlwaysSucceedShortcut = s_settingsFile.Bind("Shortcuts", "ForgeAlwaysSucceed", new KeyboardShortcut(), "The shortcut to toggle the forge always succeeding");
 
             s_mainWindowPosition = s_internalFile.Bind("Internal", "MainWindowPosition", new Vector2(5, 5));
             s_itemGiverWindowPosition = s_internalFile.Bind("Internal", "ItemGiverPosition", new Vector2(Screen.width - 400, 5));

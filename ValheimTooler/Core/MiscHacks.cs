@@ -59,6 +59,10 @@ namespace ValheimTooler.Core
             {
                 ActionToggleESPPickables(true);
             }
+            if (ConfigManager.s_espDungeonsShortcut.Value.IsDown())
+            {
+                ActionToggleESPDungeons(true);
+            }
         }
 
         public static void DisplayGUI()
@@ -217,6 +221,11 @@ namespace ValheimTooler.Core
                             ActionToggleESPPickables();
                         }
 
+                        if (GUILayout.Button(UI.Utils.ToggleButtonLabel("$vt_misc_dungeon_esp_button", ESP.s_showDungeonESP, ConfigManager.s_espDungeonsShortcut.Value)))
+                        {
+                            ActionToggleESPDungeons();
+                        }
+
                         GUILayout.Label("ESP Radius distance (" + ConfigManager.s_espRadius.Value.ToString("0.0") + "m)", GUILayout.MinWidth(200));
                         ConfigManager.s_espRadius.Value = GUILayout.HorizontalSlider(ConfigManager.s_espRadius.Value, 5f, 500f, GUILayout.ExpandWidth(true));
 
@@ -281,6 +290,16 @@ namespace ValheimTooler.Core
             if (sendNotification)
             {
                 Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_misc_pickable_esp_button", ESP.s_showPickableESP));
+            }
+        }
+
+        private static void ActionToggleESPDungeons(bool sendNotification = false)
+        {
+            ESP.s_showDungeonESP = !ESP.s_showDungeonESP;
+
+            if (sendNotification)
+            {
+                Player.m_localPlayer.VTSendMessage(UI.Utils.ToggleButtonLabel("$vt_misc_dungeon_esp_button", ESP.s_showDungeonESP));
             }
         }
 

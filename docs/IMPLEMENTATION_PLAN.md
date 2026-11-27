@@ -14,8 +14,13 @@ found in `ValheimAdminTool.dll`.
 - [x] **Phase 0.2** Compatibility fixes for the current Unity 6 game applied.
 - [x] **Phase 0.3** Linux build script (`scripts/build.sh`) added and validated,
       including `--install`.
-- [x] **Phase 0.4** `docs/AdminTool-comparison.md` written.
-- [ ] **Phase 1** Local cheats and utilities.
+- [x] **Phase 0.4** `docs/AdminTool-comparison.md` written.- [x] **Phase 1** Local cheats and utilities (new **Utilities** tab).
+  - Unlimited Eitr, Infinite Jumps, No Structural Damage, Disable Durability
+    Loss, Disable Food Degradation, Forge: Always Succeed.
+  - Quick Heal, Give 1H Rested, Show World Seed.
+  - Local time of day and weather (freeze or one period), local-only.
+  - Walk/Run, Swim and Fly speed multipliers (10%–300%).
+  - Dungeons ESP category.
 - [ ] **Phase 2** Movement, camera, fun and UI.
 - [ ] **Phase 3** Host/server-scale features.
 
@@ -115,6 +120,22 @@ tab, translation keys, and a configurable shortcut where appropriate.
 - Local weather preset + freeze
 - Walk / swim / fly speed multipliers
 - Dungeons ESP category
+
+### Phase 1 implementation notes
+
+- All Phase 1 controls live in the new **Utilities** tab, except Dungeons ESP,
+  which is in the Misc ESP box alongside the other ESP toggles.
+- "Unrestricted portals" was already covered by the existing
+  *Allow restricted items for teleportation* toggle
+  (`Inventory.IsTeleportable` patch), so no duplicate was added.
+- Durability protection tops up the local player's inventory every 0.5 s; it
+  does not prevent server-side durability writes on other players.
+- Local time and weather only affect the local client (`EnvMan.m_debugTimeOfDay`
+  / `m_debugEnv` are forced for the duration of `EnvMan.FixedUpdate` and then
+  restored).
+- Speed multipliers scale the local player's base movement fields directly and
+  are restored when all three are set back to 100%. If the feature is untouched
+  the fields are never written.
 
 ---
 

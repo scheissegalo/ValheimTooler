@@ -155,16 +155,23 @@
     <Compile Include="Core\MiscHacks.cs" />
     <Compile Include="Core\PlayerHacks.cs" />
     <Compile Include="Core\TerrainShaper.cs" />
+    <Compile Include="Core\UtilitiesHacks.cs" />
     <Compile Include="Core\WindowToolbar.cs" />
     <Compile Include="Models\Mono\PinnedObject.cs" />
     <Compile Include="Models\TPTarget.cs" />
     <Compile Include="Patches\AlwaysTeleportAllow.cs" />
     <Compile Include="Patches\AutoPinResources.cs" />
+    <Compile Include="Patches\DisableFoodDegradation.cs" />
     <Compile Include="Patches\EdgeMapKill.cs" />
+    <Compile Include="Patches\ForgeAlwaysSucceed.cs" />
+    <Compile Include="Patches\InfiniteJumps.cs" />
     <Compile Include="Patches\InfiniteStamina.cs" />
     <Compile Include="Patches\InstantCraft.cs" />
     <Compile Include="Patches\InventoryNoWeightLimit.cs" />
+    <Compile Include="Patches\LocalEnvironment.cs" />
     <Compile Include="Patches\NoPlacementCostRepair.cs" />
+    <Compile Include="Patches\NoStructuralDamage.cs" />
+    <Compile Include="Patches\UnlimitedEitr.cs" />
     <Compile Include="Patches\DisableInputWhenInterfaceIsShowed.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
