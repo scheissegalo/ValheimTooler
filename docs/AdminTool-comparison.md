@@ -165,3 +165,39 @@ client-side injector with a thin BepInEx loader. Consequently:
 - Autopin deposits (including permanent pins)
 - Tame nearby creatures, remove own tombstones, interaction distance
 - Broad localization coverage
+
+---
+
+## Implementation status in this fork
+
+### Implemented
+
+- Unlimited Eitr, Infinite Jumps, No Structural Damage, Disable Durability
+  Loss, Disable Food Degradation, Forge: Always Succeed.
+- Quick Heal, Give 1H Rested, Show World Seed.
+- Local time of day and weather.
+- Walk/Run, Swim and Fly speed multipliers.
+- Dungeons ESP.
+- NoClip, FreeCam, Moon Gravity, Bouncy Mode, Super Knockback, Party Hits.
+- Super Jump and Giant/Tiny sliders.
+- Maximum carry weight, pickup radius and inventory rows.
+- Spawn entity as tamed.
+- Saved cheats, shortcut rebinding and an in-game log window.
+- Ward override (client-side).
+- POI reveal/hide for bosses and traders (client-side, transient pins).
+
+### Deferred pending the admin RPC layer
+
+- Reset dungeons / resources / regenerate nature.
+- Virtual workbenches.
+- POI prediction for ungenerated locations.
+- Terrain snapshots, ownership and server-synced reset.
+- Server access policy / permission gating.
+
+### Not portable as-is
+
+- Invisibility: the AdminTool loads a separate optional `VAT.Invisibility.dll`
+  which is not part of the provided artifact or this repository.
+- Creature biome filtering: the AdminTool ships a large curated biome
+  catalogue; the spawn-as-tamed toggle is implemented instead.
+
