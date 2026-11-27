@@ -32,10 +32,16 @@ namespace ValheimTooler.Core
 
             foreach (GameObject gameObject in ObjectDB.instance.m_items)
             {
-                ItemDrop component = gameObject.GetComponent<ItemDrop>();
-
-                if (component.m_itemData?.m_shared?.m_icons?.Length <= 0)
+                if (gameObject == null)
+                {
                     continue;
+                }
+
+                ItemDrop component = gameObject.GetComponent<ItemDrop>();
+                if (component == null || component.m_itemData == null || component.m_itemData.m_shared == null || component.m_itemData.m_shared.m_icons == null)
+                {
+                    continue;
+                }
 
                 for (var variant = 0; variant < component.m_itemData.m_shared.m_icons.Length; variant++)
                 {

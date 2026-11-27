@@ -30,6 +30,10 @@ found in `ValheimAdminTool.dll`.
   - Basic shortcut rebinding UI, saved cheats and an in-game log window.
 - [ ] **Phase 3** Host/server-scale features.
 
+**Load verification:** a headless launch of the installed game on 2026-11-26
+reported `[ValheimTooler] Initialized (v1.11.0.0)` with no patch failures and
+no exceptions.
+
 ### Phase 2 implementation notes
 
 - NoClip uses the game's debug fly and temporarily disables the local
@@ -99,6 +103,9 @@ Required for the source to compile against the installed game:
 | `ValheimTooler/Core/Extensions/PlayerExtensions.cs` | `Inventory.AddItem(...)` now requires the `cheated` bool → pass `cheated: true`. |
 | `ValheimTooler/Core/TerrainShaper.cs` | `Heightmap.Poke(bool)` was replaced by `Poke(int delayed, bool paintOnly)` → `Poke(0, true)`. |
 | `ValheimTooler/Core/MiscHacks.cs` | `UserInfo.Gamertag`, `UserInfo.NetworkUserId` and `PrivilegeManager.GetNetworkUserId()` were removed. Use `UserInfo.GetLocalUser()` and drop the obsolete network-id argument from the chat RPCs. |
+| `ValheimTooler/Patches/DisableInputWhenInterfaceIsShowed.cs` | `InventoryGrid.OnRightClick(UIInputHandler)` was renamed to `OnRightDown(UIInputHandler)`. |
+| `ValheimTooler/Loader.cs` | Apply patch classes individually so one missing target cannot abort the whole tool. |
+| `ValheimTooler/Core/ItemGiver.cs` | Guard items without `ItemDrop` / `SharedData` / icons; the new game build contains entries that previously caused a `NullReferenceException` in `EntryPoint.Start`. |
 
 ### 0.3 Linux build script
 

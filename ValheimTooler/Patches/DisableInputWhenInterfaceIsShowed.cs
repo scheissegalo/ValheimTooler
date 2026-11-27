@@ -49,11 +49,11 @@ namespace ValheimTooler.Patches
             }
         }
 
-        [HarmonyPatch(typeof(InventoryGrid), "OnRightClick", new Type[]
+        [HarmonyPatch(typeof(InventoryGrid), "OnRightDown", new Type[]
         {
                 typeof(UIInputHandler)
         })]
-        class InventoryGridOnRightClick
+        class InventoryGridOnRightDown
         {
             private static bool Prefix()
             {

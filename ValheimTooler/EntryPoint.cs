@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Reflection;
 using UnityEngine;
@@ -33,19 +34,32 @@ namespace ValheimTooler
             _valheimToolerRect = new Rect(ConfigManager.s_mainWindowPosition.Value.x, ConfigManager.s_mainWindowPosition.Value.y, 800, 300);
             s_showMainWindow = ConfigManager.s_showAtStartup.Value;
 
-            PlayerHacks.Start();
-            EntitiesItemsHacks.Start();
-            ItemGiver.Start();
-            MiscHacks.Start();
-            ESP.Start();
-            TerrainShaper.Start();
-            UtilitiesHacks.Start();
-            FunHacks.Start();
-            LogHacks.Start();
-            ShortcutHacks.Start();
-            CheatPersistence.Load();
+            SafeStart("PlayerHacks", PlayerHacks.Start);
+            SafeStart("EntitiesItemsHacks", EntitiesItemsHacks.Start);
+            SafeStart("ItemGiver", ItemGiver.Start);
+            SafeStart("MiscHacks", MiscHacks.Start);
+            SafeStart("ESP", ESP.Start);
+            SafeStart("TerrainShaper", TerrainShaper.Start);
+            SafeStart("UtilitiesHacks", UtilitiesHacks.Start);
+            SafeStart("FunHacks", FunHacks.Start);
+            SafeStart("LogHacks", LogHacks.Start);
+            SafeStart("ShortcutHacks", ShortcutHacks.Start);
+            SafeStart("CheatPersistence", CheatPersistence.Load);
 
             _version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+            ZLog.Log("[ValheimTooler] Initialized (v" + _version + ")");
+        }
+
+        private static void SafeStart(string name, Action action)
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                ZLog.LogError("[ValheimTooler] " + name + " failed to start: " + ex);
+            }
         }
         public void Update()
         {

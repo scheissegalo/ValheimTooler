@@ -1,3 +1,5 @@
+using System;
+using System.Reflection;
 using HarmonyLib;
 using RapidGUI;
 using UnityEngine;
@@ -14,13 +16,30 @@ namespace ValheimTooler
                 Loader.s_entryPoint = new GameObject();
                 Loader.s_entryPoint.AddComponent<EntryPoint>();
                 Loader.s_entryPoint.AddComponent<RapidGUIBehaviour>();
-                Object.DontDestroyOnLoad(Loader.s_entryPoint);
+                UnityEngine.Object.DontDestroyOnLoad(Loader.s_entryPoint);
             }
         }
 
         private static void RunPatches()
         {
-            s_harmony.PatchAll();
+            // Patch each class on its own so a single missing target method in a
+            // new game build cannot abort the whole tool.
+            foreach (Type type in Assembly.GetExecutingAssembly().GetTypes())
+            {
+                if (type.GetCustomAttributes(typeof(HarmonyPatch), true).Length == 0)
+                {
+                    continue;
+                }
+
+                try
+                {
+                    s_harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception ex)
+                {
+                    ZLog.LogError("[ValheimTooler] Failed to apply patch " + type.FullName + ": " + ex);
+                }
+            }
         }
 
         public static void Unload()
