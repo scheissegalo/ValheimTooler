@@ -28,9 +28,9 @@ found in `ValheimAdminTool.dll`.
   - Maximum carry weight, pickup radius and inventory rows.
   - Spawn entity as tamed.
   - Basic shortcut rebinding UI, saved cheats and an in-game log window.
-- [ ] **Phase 3** Host/server-scale features.
-  - [x] Client-side batch: ward override and POI reveal.
-  - [ ] Admin RPC layer and the features that depend on it.
+- [x] **Phase 3** Client-side batch: ward override and POI reveal.
+  - Admin RPC layer and the server-scale features below are **out of scope**
+    for this fork by decision (2026-11-26); ValheimTooler stays client-side.
 
 **Load verification:** a headless launch of the installed game on 2026-11-26
 reported `[ValheimTooler] Initialized (v1.11.0.0)` with no patch failures and
@@ -194,15 +194,15 @@ small admin RPC protocol to `ValheimToolerMod`.
 - [x] **Client-side batch**
   - Ward override (`PrivateArea.HaveLocalAccess`).
   - POI reveal/hide for bosses and traders, using transient minimap pins.
-- [ ] Admin RPC protocol in `ValheimToolerMod`.
-  - This is the prerequisite for the features below.
-- [ ] Reset dungeons / resources / regenerate nature.
-- [ ] Virtual workbenches.
-- [ ] POI prediction for ungenerated locations.
-- [ ] Terrain snapshots, ownership and server-synced reset.
-- [ ] Invisibility module (the AdminTool uses a separate optional DLL that is
-      not part of this repository).
-- [ ] Server access policy / permission gating.
+- **Out of scope** — the following require an admin RPC layer and a mod on the
+  server, which this fork intentionally does not add:
+  - Reset dungeons / resources / regenerate nature.
+  - Virtual workbenches.
+  - POI prediction for ungenerated locations.
+  - Terrain snapshots, ownership and server-synced reset.
+  - Invisibility module (the AdminTool uses a separate optional DLL that is
+    not part of this repository).
+  - Server access policy / permission gating.
 
 ### Phase 3 implementation notes
 

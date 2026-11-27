@@ -188,6 +188,9 @@ client-side injector with a thin BepInEx loader. Consequently:
 
 ### Deferred pending the admin RPC layer
 
+The server-scale features below are **out of scope** for this fork by
+decision (2026-11-26). ValheimTooler remains a client-side tool.
+
 - Reset dungeons / resources / regenerate nature.
 - Virtual workbenches.
 - POI prediction for ungenerated locations.
